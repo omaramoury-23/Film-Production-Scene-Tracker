@@ -1,1 +1,71 @@
+#include "BST.h" 
+SceneBST::SceneBST() {
+    root =nullptr;
+    count = 0;
+}
+bool SceneBST::isEmpty() const {
+  return root == nullptr;
+}
+std::size_t SceneBST::size() const {
+  return count;
+}
+SceneBST::Node* SceneBST::insertNode(Node* node, Scene* scene, bool& inserted) {
+    if (node == nullptr) {
+        Node* newNode = new Node;
+        newNode->sceneId = scene->id;
+        newNode->scene = scene;
+        newNode->left = nullptr;
+        newNode->right =nullptr;
+        inserted = true;
+        return newNode;
+    }
+if (scene->id < node->sceneId) {
+    node->left = insertNode(node->left, scene, inserted);
+} else if (scene->id > node->sceneId) {
+    node->right = insertNode(node->right, scene, inserted);
+} else {
+    inserted = false;
+}
+return node;
+}
+bool SceneBST::insert(Scene* scene) {
+     if (scene == nullptr) {
+         return false;
+     }
+    bool inserted =false;
+    root = insertNode(root, scene, inserted);
+    if (inserted) {
+        count++;
+    }
+   return inserted;
+}
+Scene* SceneBTS::searchNode(Node* node, int sceneId) const {
+    if(node == nullptr) {
+       return nullptr;
+    }
+    if (sceneId == node->sceneId) {
+        return node->scene;
+    }
+    if (sceneId < node->sceneId) {
+        return searchNode(node->left, sceneId);
+}
+return searchNode(node->right, sceneId);
+}
+SceneBST::Node* SceneBST::findMin(Node* node) const {
+    if (node == nullptr) {
+        return nullptr;
+    }
+    while (node->left != nullptr) {
+        node = node->left;
+    }
+return node;
+}
+Scene* SceneBST::search(int sceneId) const {
+  return searchNode(root, sceneId);
+}
+
+
+
+
+
 
