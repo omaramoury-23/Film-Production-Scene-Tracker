@@ -116,12 +116,12 @@ void SceneBST::inorderTraversal(Node* node) const {
         return;
     }
 inorderTraversal(node->left);
-std::cout<< "Scene Id:" << node->sceneId
+std::cout<< "Scene ID:" << node->sceneId
          << " | Title:" << node->scene->title
          << " | Duration:" << node->scene->duration << "min\n";
 inorderTraversal(node->right);
 }
-void SceneBST::postorderTraversal(Node* node) const {
+void SceneBST::preorderTraversal(Node* node) const {
     if (node == nullptr) {
         return;
 }
@@ -130,6 +130,13 @@ std::cout<< "Scene ID: " <<node->sceneId
         <<  " |Duration: " <<node->scene->duration <<"min\n";
 preorderTraversal(node->left);
 preorderTraversal(node->right);
+}
+void SceneBST::postorderTraversal(Node* node) const {
+    if(node == nullptr) {
+        return;
+    }
+postorderTraversal(node->left);
+postorderTraversal(node->right);    
 std::cout <<"Scene ID: " <<node->sceneId
           <<" | Title: " <<node->scene->title
           <<" |Duration: " <<node->scene->duration <<"min\n";
@@ -153,7 +160,7 @@ void SceneBST::postorder() const {
     std::cout << "BST is empty \n";
     return;
     }
-postorderTraversal(roor);
+postorderTraversal(root);
 }
 void SceneBST::clearTree(Node* node) {
     if(node == nullptr) {
@@ -166,7 +173,7 @@ delete node;
 SceneBST::~SceneBST() {
     clearTree(root);
     root = nullptr;
-    cout = 0;
+    count = 0;
 }
 
 
