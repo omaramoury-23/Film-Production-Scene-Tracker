@@ -1,4 +1,5 @@
 #include "BST.h" 
+#include <iostream>
 SceneBST::SceneBST() {
     root =nullptr;
     count = 0;
@@ -109,6 +110,63 @@ bool SceneBST::remove(int sceneId) {
         count--;
     }
     return removed;
+}
+void SceneBST::inorderTraversal(Node* node) const {
+    if (node == nullptr) {
+        return;
+    }
+inorderTraversal(node->left);
+std::cout<< "Scene Id:" << node->sceneId
+         << " | Title:" << node->scene->title
+         << " | Duration:" << node->scene->duration << "min\n";
+inorderTraversal(node->right);
+}
+void SceneBST::postorderTraversal(Node* node) const {
+    if (node == nullptr) {
+        return;
+}
+std::cout<< "Scene ID: " <<node->sceneId
+        <<  " | Title: " <<node->scene->title
+        <<  " |Duration: " <<node->scene->duration <<"min\n";
+preorderTraversal(node->left);
+preorderTraversal(node->right);
+std::cout <<"Scene ID: " <<node->sceneId
+          <<" | Title: " <<node->scene->title
+          <<" |Duration: " <<node->scene->duration <<"min\n";
+}
+void SceneBST::inorder() const {
+    if(isEmpty()) {
+       std::cout <<"BST is empty \n";
+       return;
+    }
+inorderTraversal(root);
+}
+void SceneBST::preorder() const {
+    if(isEmpty()) {
+      std::cout <<"BST is empty \n";
+    return;
+    }
+preorderTraversal(root);
+}
+void SceneBST::postorder() const {
+    if(isEmpty()) {
+    std::cout << "BST is empty \n";
+    return;
+    }
+postorderTraversal(roor);
+}
+void SceneBST::clearTree(Node* node) {
+    if(node == nullptr) {
+       return;
+    }
+clearTree(node->left);
+clearTree(node->right);
+delete node;
+}
+SceneBST::~SceneBST() {
+    clearTree(root);
+    root = nullptr;
+    cout = 0;
 }
 
 
