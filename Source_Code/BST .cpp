@@ -63,6 +63,43 @@ return node;
 Scene* SceneBST::search(int sceneId) const {
   return searchNode(root, sceneId);
 }
+SceneBST::Node* SceneBST::removeNode(Node* node, int sceneId, bool& removed) {
+    if (node == nullptr) {
+        removed = false;
+        return nullptr;
+    }
+    if (sceneId < node->sceneId) {
+        node->left = removeNode(node->left, sceneId, removed);
+        return node;
+    }
+    //Found the node: handle the tree cases
+     if (node->left == nullptr && node->right == nullptr) {
+         delet node;
+        removed = true;
+        return nullptr; 
+    }
+    if (node->left == nullptr) {
+        Node*child = node->right;
+        delet node;
+        removed =true;
+        return child;
+    }
+    Node* successor = findMin(node->right);
+    node->sceneId = successor->sceneId;
+    node->scene = successor->scene;
+    bool successorRemoved = false;
+    node->right = removeNode(node->right, successor->sceneId, successorRemoved);
+    removed = successorRemoved;
+    return node;
+}
+bool SceneBST::remove(int sceneId) {
+    bool removed = false;
+    root = removeNode(root, sceneId, removed);
+    if (removed) {
+        count--;
+    }
+    return removed;
+}
 
 
 
