@@ -116,9 +116,9 @@ void SceneBST::inorderTraversal(Node* node) const {
         return;
     }
 inorderTraversal(node->left);
-std::cout<< "Scene ID:" << node->sceneId
-         << " | Title:" << node->scene->title
-         << " | Duration:" << node->scene->duration << "min\n";
+std::cout<< "Scene ID: " << node->sceneId
+         << " | Title: " << node->scene->title
+         << " | Duration: " << node->scene->duration <<"min\n";
 inorderTraversal(node->right);
 }
 void SceneBST::preorderTraversal(Node* node) const {
@@ -137,9 +137,9 @@ void SceneBST::postorderTraversal(Node* node) const {
     }
 postorderTraversal(node->left);
 postorderTraversal(node->right);    
-std::cout <<"Scene ID: " <<node->sceneId
-          <<" | Title: " <<node->scene->title
-          <<" |Duration: " <<node->scene->duration <<"min\n";
+std::cout << "Scene ID: " <<node->sceneId
+          << " | Title: " <<node->scene->title
+          << " |Duration: " <<node->scene->duration <<"min\n";
 }
 void SceneBST::inorder() const {
     if(isEmpty()) {
