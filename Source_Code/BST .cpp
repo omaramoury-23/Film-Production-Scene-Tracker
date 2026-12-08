@@ -72,16 +72,26 @@ SceneBST::Node* SceneBST::removeNode(Node* node, int sceneId, bool& removed) {
         node->left = removeNode(node->left, sceneId, removed);
         return node;
     }
+    if (sceneId > node->sceneId) {
+        node->right = removeNode(node->right, sceneId, removed);
+        return node;
+}
     //Found the node: handle the tree cases
      if (node->left == nullptr && node->right == nullptr) {
-         delet node;
+         delete node;
         removed = true;
         return nullptr; 
     }
     if (node->left == nullptr) {
         Node*child = node->right;
-        delet node;
+        delete node;
         removed =true;
+        return child;
+    }
+    if (node->right == nullptr) {
+        Node* child = node->left;
+        delete node;
+        removed = true;
         return child;
     }
     Node* successor = findMin(node->right);
