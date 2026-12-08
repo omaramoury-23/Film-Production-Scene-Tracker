@@ -1,4 +1,4 @@
-#include "BST.h" 
+#include "BST.h"
 #include <iostream>
 using namespace std;
 SceneBST::SceneBST() {
@@ -82,7 +82,7 @@ SceneBST::Node* SceneBST::removeNode(Node* node, int sceneId, bool& removed) {
      if (node->left == nullptr && node->right == nullptr) {
          delete node;
         removed = true;
-        return nullptr; 
+        return nullptr;
     }
     if (node->left == nullptr) {
         Node*child = node->right;
@@ -137,7 +137,7 @@ void SceneBST::postorderTraversal(Node* node) const {
         return;
     }
 postorderTraversal(node->left);
-postorderTraversal(node->right);    
+postorderTraversal(node->right);   
      cout << "Scene ID: " <<node->sceneId
           << " | Title: " <<node->scene->title
           << " | Duration: " <<node->scene->duration <<" min\n";
