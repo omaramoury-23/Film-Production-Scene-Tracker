@@ -39,7 +39,7 @@ bool SceneBST::insert(Scene* scene) {
     }
    return inserted;
 }
-Scene* SceneBTS::searchNode(Node* node, int sceneId) const {
+Scene* SceneBST::searchNode(Node* node, int sceneId) const {
     if(node == nullptr) {
        return nullptr;
     }
