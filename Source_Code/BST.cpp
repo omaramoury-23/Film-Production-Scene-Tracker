@@ -31,7 +31,7 @@ if (scene->id < node->sceneId) {
 return node;
 }
 bool SceneBST::insert(Scene* scene) {
-     if (scene == nullptr) {
+     if (scene == nullptr || scene->id <= 0) {
          return false;
      }
     bool inserted =false;
