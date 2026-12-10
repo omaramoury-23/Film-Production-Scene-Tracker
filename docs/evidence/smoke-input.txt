@@ -1,0 +1,77 @@
+bad
+99
+5
+8
+10
+1
+20
+Rooftop
+Studio A
+Cast A
+Night pickup
+12
+1
+10
+Lobby
+Studio B
+Cast B
+Arrival
+4
+1
+30
+Street
+Backlot
+Cast C
+Exterior
+8
+1
+20
+1
+40
+Invalid
+Set
+Cast
+Test
+0
+2
+20
+Rooftop edit
+Studio C
+Cast A
+Revised
+6
+9
+4
+20
+6
+20
+6
+10
+6
+20
+7
+8
+10
+4
+20
+11
+12
+13
+14
+6
+20
+2
+10
+Lobby edit
+Studio B
+Cast B
+Revised
+5
+3
+10
+7
+9
+4
+10
+14
+0
