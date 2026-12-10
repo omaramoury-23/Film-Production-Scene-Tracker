@@ -261,41 +261,120 @@ void FilmManager::scheduleScene() {
     cout << "\nScene scheduled successfully!\n";
 }
 
+
 void FilmManager::viewFilmingQueue() {
-    cout << "\n[Filming Queue]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Filming Queue =====\n";
+
+    if (filmingQueue.isEmpty()) {
+        cout << "No scenes are scheduled.\n";
+        return;
+    }
+
+    filmingQueue.displayQueue();
 }
+
 
 void FilmManager::filmNextScene() {
-    cout << "\n[Film Next Scene]\n";
-    cout << "Under development.\n";
-}
+    cout << "\n===== Film Next Scene =====\n";
 
-// Revision history
+    int id;
+
+    if (filmingQueue.isEmpty()) {
+        cout << "No scenes are scheduled.\n";
+        return;
+    }
+
+    if (!filmingQueue.dequeue(id)) {
+        cout << "Failed to get next scene.\n";
+        return;
+    }
+
+    Scene* scene = sceneIndex.search(id);
+
+    if (scene == nullptr) {
+        cout << "Scene not found. Removed invalid queue entry.\n";
+        return;
+    }
+
+    scene->status = SceneStatus::Filmed;
+
+    cout << "Scene " << id << " filmed successfully!\n";
+    cout << "Title: " << scene->title << '\n';
+}
 void FilmManager::viewRevisionHistory() {
-    cout << "\n[Revision History]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Revision History =====\n";
+
+    if (revisionHistory.isEmpty()) {
+        cout << "No revisions available.\n";
+        return;
+    }
+
+    revisionHistory.displayHistory();
 }
 
 void FilmManager::undoLastRevision() {
-    cout << "\n[Undo Last Revision]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Undo Last Revision =====\n";
+
+    Scene previousScene;
+
+    if (revisionHistory.isEmpty()) {
+        cout << "No revisions to undo.\n";
+        return;
+    }
+
+    if (!revisionHistory.pop(previousScene)) {
+        cout << "Failed to undo revision.\n";
+        return;
+    }
+
+    Scene* scene = sceneIndex.search(previousScene.id);
+
+    if (scene == nullptr) {
+        cout << "Scene no longer exists.\n";
+        return;
+    }
+scene->title = previousScene.title;
+    scene->location = previousScene.location;
+    scene->cast = previousScene.cast;
+    scene->description = previousScene.description;
+    scene->duration = previousScene.duration;
+
+    cout << "Last revision undone successfully!\n";
+    cout << "Restored Scene ID: " << scene->id << '\n';
 }
 
-// Sorting and searching
 void FilmManager::sortScenesByDuration() {
     cout << "\n[Sort Scenes by Duration]\n";
     cout << "Under development.\n";
 }
 
 void FilmManager::displayScenesById() {
-    cout << "\n[Display Scenes by ID]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Scenes Sorted by ID =====\n";
+
+    if (sceneIndex.isEmpty()) {
+        cout << "No scenes found.\n";
+        return;
+    }
+
+    sceneIndex.inorder();
 }
 
 void FilmManager::displayBSTTraversals() {
-    cout << "\n[BST Traversals]\n";
-    cout << "Under development.\n";
+    cout << "\n===== BST Traversals =====\n";
+
+    if (sceneIndex.isEmpty()) {
+        cout << "No scenes found.\n";
+        return;
+    }
+
+    cout << "\nInorder Traversal:\n";
+    sceneIndex.inorder();
+
+    cout << "\nPreorder Traversal:\n";
+    sceneIndex.preorder();
+
+    cout << "\nPostorder Traversal:\n";
+    sceneIndex.postorder();
 }
 
 // Production statistics
