@@ -344,9 +344,29 @@ scene->title = previousScene.title;
 }
 
 void FilmManager::sortScenesByDuration() {
-    cout << "\n[Sort Scenes by Duration]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Scenes Sorted by Duration =====\n";
+
+    if (scenes.isEmpty()) {
+        cout << "No scenes found.\n";
+        return;
+    }
+
+    size_t count = scenes.size();
+    Scene** sceneArray = new Scene*[count];
+
+    scenes.collectPointers(sceneArray);
+    Sorting::bubbleSortByDuration(sceneArray, count);
+
+    for (size_t i = 0; i < count; ++i) {
+        cout << "Scene ID: " << sceneArray[i]->id
+             << " | Title: " << sceneArray[i]->title
+             << " | Duration: " << sceneArray[i]->duration
+             << " minutes\n";
+    }
+
+    delete[] sceneArray;
 }
+
 
 void FilmManager::displayScenesById() {
     cout << "\n===== Scenes Sorted by ID =====\n";
@@ -377,8 +397,27 @@ void FilmManager::displayBSTTraversals() {
     sceneIndex.postorder();
 }
 
-// Production statistics
 void FilmManager::displayStatistics() {
-    cout << "\n[Production Statistics]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Production Statistics =====\n";
+
+    size_t count = scenes.size();
+
+    if (count == 0) {
+        ProductionStats stats =
+            Statistics::calculate(nullptr, 0);
+
+        Statistics::displayStatistics(stats);
+        return;
+    }
+
+    Scene** sceneArray = new Scene*[count];
+
+    scenes.collectPointers(sceneArray);
+
+    ProductionStats stats =
+        Statistics::calculate(sceneArray, count);
+
+    Statistics::displayStatistics(stats);
+
+    delete[] sceneArray;
 }
