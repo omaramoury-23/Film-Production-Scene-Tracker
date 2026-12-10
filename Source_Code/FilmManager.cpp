@@ -70,10 +70,64 @@ void FilmManager::addScene() {
 }
 
 
+
 void FilmManager::editScene() {
-    cout << "\n[Edit Scene]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Edit Scene =====\n";
+
+    int id;
+    cout << "Enter Scene ID: ";
+
+    if (!(cin >> id)) {
+        cout << "Invalid Scene ID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    Scene* scene = sceneIndex.search(id);
+
+    if (scene == nullptr) {
+        cout << "Scene not found.\n";
+        return;
+    }
+
+    Scene updated = *scene;
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "Enter New Title: ";
+    getline(cin, updated.title);
+
+    cout << "Enter New Location: ";
+    getline(cin, updated.location);
+
+    cout << "Enter New Cast: ";
+    getline(cin, updated.cast);
+
+    cout << "Enter New Description: ";
+    getline(cin, updated.description);
+
+    cout << "Enter New Duration (minutes): ";
+
+    if (!(cin >> updated.duration)) {
+        cout << "Invalid duration.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (updated.duration <= 0) {
+        cout << "Duration must be positive.\n";
+        return;
+    }
+
+    revisionHistory.push(*scene);
+
+    *scene = updated;
+
+    cout << "\nScene updated successfully!\n";
 }
+
 
 void FilmManager::deleteScene() {
     cout << "\n[Delete Scene]\n";
