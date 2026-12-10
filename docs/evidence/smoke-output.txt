@@ -1,0 +1,796 @@
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice: Invalid input. Enter a number.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice: Invalid menu choice.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== All Scenes =====
+No scenes found.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Film Next Scene =====
+No scenes are scheduled.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Undo Last Revision =====
+No revisions to undo.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Add New Scene =====
+Enter Scene ID: Enter Title: Enter Location: Enter Cast: Enter Description: Enter Duration (minutes):
+Scene added successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Add New Scene =====
+Enter Scene ID: Enter Title: Enter Location: Enter Cast: Enter Description: Enter Duration (minutes):
+Scene added successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Add New Scene =====
+Enter Scene ID: Enter Title: Enter Location: Enter Cast: Enter Description: Enter Duration (minutes):
+Scene added successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Add New Scene =====
+Enter Scene ID: Invalid or duplicate Scene ID.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Add New Scene =====
+Enter Scene ID: Enter Title: Enter Location: Enter Cast: Enter Description: Enter Duration (minutes): Duration must be positive.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Edit Scene =====
+Enter Scene ID: Enter New Title: Enter New Location: Enter New Cast: Enter New Description: Enter New Duration (minutes):
+Scene updated successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Revision History =====
+Revision history (newest first) - 1 revision(s):
+ Revision 1 (TOP)
+    Scene ID    : 20
+    Title       : Rooftop
+    Location    : Studio A
+    Cast        : Cast A
+    Description : Night pickup
+    Duration    : 12 minutes
+    Status      : Pending
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Search Scene =====
+Enter Scene ID:
+Scene ID: 20
+Title: Rooftop edit
+Location: Studio C
+Cast: Cast A
+Description: Revised
+Duration: 6 minutes
+Status: Pending
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Schedule Scene =====
+Enter Scene ID:
+Scene scheduled successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Schedule Scene =====
+Enter Scene ID:
+Scene scheduled successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Schedule Scene =====
+Enter Scene ID: Scene is already scheduled.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Filming Queue =====
+Filming queue contains: 2 scene(s)
+Scene ID: 20
+Scene ID: 10
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Film Next Scene =====
+Scene 20 filmed successfully!
+Title: Rooftop edit
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Undo Last Revision =====
+Last revision undone successfully!
+Restored Scene ID: 20
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Search Scene =====
+Enter Scene ID:
+Scene ID: 20
+Title: Rooftop
+Location: Studio A
+Cast: Cast A
+Description: Night pickup
+Duration: 12 minutes
+Status: Filmed
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Scenes Sorted by Duration =====
+Scene ID: 10 | Title: Lobby | Duration: 4 minutes
+Scene ID: 30 | Title: Street | Duration: 8 minutes
+Scene ID: 20 | Title: Rooftop | Duration: 12 minutes
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Scenes Sorted by ID =====
+Scene ID: 10 | Title: Lobby | Duration: 4 min
+Scene ID: 20 | Title: Rooftop | Duration: 12 min
+Scene ID: 30 | Title: Street | Duration: 8 min
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== BST Traversals =====
+
+Inorder Traversal:
+Scene ID: 10 | Title: Lobby | Duration: 4 min
+Scene ID: 20 | Title: Rooftop | Duration: 12 min
+Scene ID: 30 | Title: Street | Duration: 8 min
+
+Preorder Traversal:
+Scene ID: 20 | Title: Rooftop | Duration: 12 min
+Scene ID: 10 | Title: Lobby | Duration: 4 min
+Scene ID: 30 | Title: Street | Duration: 8 min
+
+Postorder Traversal:
+Scene ID: 10 | Title: Lobby | Duration: 4 min
+Scene ID: 30 | Title: Street | Duration: 8 min
+Scene ID: 20 | Title: Rooftop | Duration: 12 min
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Production Statistics =====
+
+===== Production Statistics =====
+Total Scenes: 3
+Pending Scenes: 1
+Scheduled Scenes: 1
+Filmed Scenes: 1
+Completion Percentage: 33.33%
+=================================
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Schedule Scene =====
+Enter Scene ID: Scene has already been filmed.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Edit Scene =====
+Enter Scene ID: Enter New Title: Enter New Location: Enter New Cast: Enter New Description: Enter New Duration (minutes):
+Scene updated successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Delete Scene =====
+Enter Scene ID:
+Scene deleted successfully!
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Filming Queue =====
+No scenes are scheduled.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Revision History =====
+No revisions available.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Search Scene =====
+Enter Scene ID: Scene not found.
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice:
+===== Production Statistics =====
+
+===== Production Statistics =====
+Total Scenes: 2
+Pending Scenes: 1
+Scheduled Scenes: 0
+Filmed Scenes: 1
+Completion Percentage: 50.00%
+=================================
+
+-----------------------------
+ Film Production Scene Tracker
+-----------------------------
+ 1- Add scene
+ 2- Edit scene
+ 3- Delete scene
+ 4- Search scene
+ 5- Display all scenes
+ 6- Schedule scene
+ 7- View filming queue
+ 8- Film next scene
+ 9- View revision history
+ 10- Undo last revision
+ 11- Sort scenes by duration
+ 12- Display scenes by ID
+ 13- Display BST traversals
+ 14- Display statistics
+ 0- Exit
+-----------------------------
+Enter your choice: Exiting application.
