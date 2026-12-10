@@ -34,7 +34,7 @@ Some test programs also print displays for visual inspection outside their repor
 
 ### Screenshots from the application run
 
-The screenshots capture selected live output in a read-only viewer. The [full console transcript](evidence/smoke-output.txt) includes the repeated menus and prompts.
+The screenshots were taken in Windows Console Host and show selected output from the Visual Studio Debug x64 build. The [full console transcript](evidence/smoke-output.txt) includes the repeated menus and prompts.
 
 | Test cases | Screenshot |
 | --- | --- |

@@ -51,7 +51,7 @@ See [Testing Evidence](Testing-Evidence.md) for test cases, observed results, an
 
 ### 5. Console screenshots
 
-The screenshots show selected output from a fresh run of the unchanged C++20 Visual Studio executable with the supplied test input. A read-only viewer displayed the application output with repeated menus and prompts omitted. The testing evidence includes the complete console transcript.
+These screenshots were taken in Windows Console Host using output from the Visual Studio Debug x64 build. Each capture shows the relevant results from the supplied test input. The full transcript includes the repeated menus and prompts.
 
 #### Figure 1. Input validation
 
