@@ -80,17 +80,55 @@ void FilmManager::deleteScene() {
     cout << "Under development.\n";
 }
 
+
 void FilmManager::searchScene() {
-    cout << "\n[Search Scene]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Search Scene =====\n";
+
+    int id;
+    cout << "Enter Scene ID: ";
+
+    if (!(cin >> id)) {
+        cout << "Invalid Scene ID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    Scene* scene = sceneIndex.search(id);
+
+    if (scene == nullptr) {
+        cout << "Scene not found.\n";
+        return;
+    }
+
+    cout << "\nScene ID: " << scene->id << '\n';
+    cout << "Title: " << scene->title << '\n';
+    cout << "Location: " << scene->location << '\n';
+    cout << "Cast: " << scene->cast << '\n';
+    cout << "Description: " << scene->description << '\n';
+    cout << "Duration: " << scene->duration << " minutes\n";
+
+    cout << "Status: ";
+    switch (scene->status) {
+    case SceneStatus::Pending:
+        cout << "Pending\n";
+        break;
+    case SceneStatus::Scheduled:
+        cout << "Scheduled\n";
+        break;
+    case SceneStatus::Filmed:
+        cout << "Filmed\n";
+        break;
+    }
 }
+
+
 
 void FilmManager::displayAllScenes() {
-    cout << "\n[Display All Scenes]\n";
-    cout << "Under development.\n";
+    cout << "\n===== All Scenes =====\n";
+    scenes.displayAllScenes();
 }
 
-// Filming schedule
 void FilmManager::scheduleScene() {
     cout << "\n[Schedule Scene]\n";
     cout << "Under development.\n";
