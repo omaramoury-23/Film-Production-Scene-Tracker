@@ -1,13 +1,74 @@
 #include "FilmManager.h"
 #include <iostream>
+#include <limits>
+#include <string>
 
 using namespace std;
 
-// Scene management
+
 void FilmManager::addScene() {
-    cout << "\n[Add Scene]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Add New Scene =====\n";
+
+    Scene scene;
+
+    cout << "Enter Scene ID: ";
+    if (!(cin >> scene.id)) {
+        cout << "Invalid Scene ID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (scene.id <= 0 || scenes.searchScene(scene.id) != nullptr) {
+        cout << "Invalid or duplicate Scene ID.\n";
+        return;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "Enter Title: ";
+    getline(cin, scene.title);
+
+    cout << "Enter Location: ";
+    getline(cin, scene.location);
+
+    cout << "Enter Cast: ";
+    getline(cin, scene.cast);
+
+    cout << "Enter Description: ";
+    getline(cin, scene.description);
+
+    cout << "Enter Duration (minutes): ";
+    if (!(cin >> scene.duration)) {
+        cout << "Invalid duration.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (scene.duration <= 0) {
+        cout << "Duration must be positive.\n";
+        return;
+    }
+
+    scene.status = SceneStatus::Pending;
+
+    if (!scenes.insertScene(scene)) {
+        cout << "Failed to add scene.\n";
+        return;
+    }
+
+    Scene* storedScene = scenes.searchScene(scene.id);
+
+    if (storedScene == nullptr || !sceneIndex.insert(storedScene)) {
+        scenes.deleteScene(scene.id);
+        cout << "Failed to index scene.\n";
+        return;
+    }
+
+    cout << "\nScene added successfully!\n";
 }
+
 
 void FilmManager::editScene() {
     cout << "\n[Edit Scene]\n";
