@@ -7,11 +7,11 @@
 
 **Source reviewed:** `main` at `eb6c9687f77fd402926983943cf6e6934f24b3cb`
 
-### 1. Objective
+### 1. What we built
 
-The tracker gives a film crew a console workflow for maintaining scene records, scheduling shoots, and monitoring progress. Each scene has an ID, title, location, cast, description, duration in minutes, and production status. A new scene is Pending, scheduling makes it Scheduled, and filming the next queued scene makes it Filmed. Records are held in memory for the current session.
+We built a console app that lets a film crew keep its scene details and filming schedule in one place. Each scene has an ID, title, location, cast, description, duration in minutes, and status. Scenes start as Pending. Adding one to the queue makes it Scheduled, and filming it changes the status to Filmed. The records are kept in memory for the current run.
 
-### 2. Design and ownership
+### 2. How we organized the code
 
 | Component | Responsibility | Team assignment |
 | --- | --- | --- |
@@ -22,13 +22,15 @@ The tracker gives a film crew a console workflow for maintaining scene records, 
 | `SceneBST` | Holds non-owning pointers to list records and indexes them by ID | Malak |
 | `Sorting` and `Statistics` | Orders a temporary array of pointers by duration and summarizes production progress | Mostafa |
 
-Assignments are recorded in the repository's [shared interface agreement](https://github.com/omaramoury-23/Film-Production-Scene-Tracker/blob/eb6c9687f77fd402926983943cf6e6934f24b3cb/INTERFACES.md).
+We used a [shared interface agreement](https://github.com/omaramoury-23/Film-Production-Scene-Tracker/blob/eb6c9687f77fd402926983943cf6e6934f24b3cb/INTERFACES.md) to agree on the scene fields and divide the modules.
 
-A successful add creates a list entry and indexes it in the BST. A successful edit stores a snapshot before updating the original list record. Undo restores the snapshot's title, location, cast, description, and duration while preserving the active production status. Deletion removes the BST reference before freeing the list record and clears matching queue entries and revisions. Duration sorting leaves the owning list in its original order. The BST's inorder traversal displays IDs in ascending order.
+The linked list stores the scene itself. The BST points to that same record so we can find it by ID. When a scene is edited, we put a copy of its old details on the stack. Undo restores the title, location, cast, description, and duration from that copy. If the scene was filmed after the edit, it stays Filmed.
+
+Deleting a scene removes its BST entry before freeing the list record, then clears any queue entries and revisions for that ID. To show scenes by duration, we sort a temporary array of pointers. To show them by ID, we use the BST’s inorder traversal.
 
 ### 3. Complexity
 
-Let *n* be the number of scenes, *q* the queued IDs, *r* the saved revisions, and *h* the current height of the BST. Bounds count record and node operations and exclude the cost of copying/printing individual strings.
+Let *n* be the number of scenes, *q* the queued IDs, *r* the saved revisions, and *h* the current height of the BST. The table counts record and node operations. Copying or printing the text fields adds its own cost.
 
 | Operation | Time | Notes |
 | --- | --- | --- |
@@ -43,27 +45,29 @@ Let *n* be the number of scenes, *q* the queued IDs, *r* the saved revisions, an
 | Duration sort | O(n²) | Bubble sort uses fixed passes and a temporary O(n) pointer array. |
 | Statistics | O(n) | The manager builds an O(n) pointer array. Completion is filmed ÷ total × 100, or 0% when empty. |
 
-### 4. Verification
+### 4. How we tested it
 
-The application compiled under Windows x64 with MSVC in C++17 mode. The checked-in Visual Studio solution also built in Debug x64 in C++20 mode and produced identical console output on the same input. Five existing module executables reported 122 passing checks and zero failed checks (Linked List 38, Stack 18, Queue 42, BST 17, Statistics 7). A scripted console run exercised all 14 operations and normal exit. It confirmed FIFO order, edit/undo across a status change, deletion cleanup, sorting, traversals, and statistics on the sample data. In that run the tracker counted three scenes, one in each state, and displayed 33.33% completion. After deletion of the scheduled scene it reported two scenes and 50.00% completion.
+For the submission, we checked two builds on Windows x64. The MSVC command-line build used C++17 and Visual Studio Debug x64 used C++20. Both gave the same output when fed the same test input.
 
-See [Testing Evidence](Testing-Evidence.md) for test cases, observed results, and reproducible input. The integrated run covers duration sorting. The repository has no standalone sorting test.
+All five module test programs passed their reported checks: 38 for the linked list, 18 for the stack, 42 for the queue, 17 for the BST, and 7 for statistics. That’s 122 passing checks in total. The console test also went through all 14 menu operations and exited normally. One useful case was editing scene 20, filming it, and then undoing the edit. Its original details came back and its status stayed Filmed. We also checked the order of the queue, the sort and traversal results, and what happens to the queue and revision history after a scene is deleted.
+
+The duration sort was tested through option 11 in the console. [Testing Evidence](Testing-Evidence.md) has the test input, expected results, and full logs.
 
 ### 5. Console screenshots
 
-These screenshots were taken in Windows Console Host using output from the Visual Studio Debug x64 build. Each capture shows the relevant results from the supplied test input. The full transcript includes the repeated menus and prompts.
+We used the Visual Studio Debug x64 build for these Windows console screenshots. Each image shows the part of the run relevant to the test. The full console log includes all the menus and prompts.
 
 #### Figure 1. Input validation
 
 ![Input validation console output](evidence/screenshots/input-validation.jpg)
 
-Invalid menu choices, a duplicate scene ID, and zero duration are rejected. (CLI-01–02)
+The program rejects invalid menu choices, a repeated scene ID, and a duration of zero. (CLI-01–02)
 
 #### Figure 2. Queue and filming
 
 ![Queue and filming console output](evidence/screenshots/queue-and-filming.jpg)
 
-The queue lists 20 before 10, and the next filming action selects 20. (CLI-04)
+We scheduled scene 20 before scene 10. The queue kept that order and filmed scene 20 first. (CLI-04)
 
 #### Figure 3. Edit and undo
 
@@ -75,7 +79,7 @@ Undo restores the original title and 12-minute duration while preserving the Fil
 
 ![Sorting and traversals console output](evidence/screenshots/sorting-and-traversals.jpg)
 
-Duration sorts to 4, 8, and 12 minutes, followed by the three BST traversal orders. (CLI-06)
+The duration list comes out as 4, 8, and 12 minutes. The next three lists show inorder, preorder, and postorder traversal. (CLI-06)
 
 #### Figure 5. Deletion and statistics
 
@@ -83,6 +87,6 @@ Duration sorts to 4, 8, and 12 minutes, followed by the three BST traversal orde
 
 Deleting scene 10 clears its queue entry and revision. Completion changes from 33.33% to 50.00%. (CLI-07–08)
 
-### 6. Submission review
+### 6. Before submission
 
-The original instructor brief and portal instructions were unavailable during preparation. The repository's interface agreement documents the team's development rules. Confirm the required report format, file naming, screenshots, any presentation requirement, and the language standard against the official instructions. The checked-in Visual Studio project specifies C++20 and v145. Complete the full names and university IDs in each student's local draft before any upload. The deadline supplied for this preparation is Sunday, December 13, 2026, at 5:00 PM Cairo time.
+We still need to check the instructor’s instructions for the file names, report format, screenshots, presentation, and C++ standard. Our Visual Studio project uses C++20 and v145. Each team member also needs to fill in their full name and university ID in their own submission file. The deadline we’re working toward is Sunday, December 13, 2026, at 5:00 PM Cairo time.

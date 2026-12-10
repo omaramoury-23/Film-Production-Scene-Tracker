@@ -2,7 +2,7 @@
 
 CS212 Data Structures · Project 139
 
-A C++ console application for recording film scenes, managing the filming order, tracking revisions, and reporting production progress. Scene data lives in memory for the current run.
+We built this C++ console app to keep track of film scenes from the first entry to the day they’re filmed. You can update a scene, put it on the filming schedule, undo an edit, and see how much of the shoot is complete. The scene list starts fresh each time you run the program.
 
 ## Build and run
 
@@ -19,7 +19,7 @@ cl /nologo /EHsc /std:c++17 Source_Code\*.cpp /Fe:scene-tracker.exe
 scene-tracker.exe
 ```
 
-The command-line build also works in C++17 mode with the MSVC toolset tested for this submission. Compile only the application files for this executable.
+We tested this command with MSVC in C++17 mode. The wildcard picks up the application files in `Source_Code`.
 
 ## Console workflow
 
@@ -32,26 +32,26 @@ The command-line build also works in C++17 mode with the MSVC toolset tested for
 | 14 | Show total, pending, scheduled, and filmed counts, plus completion percentage. |
 | 0 | Exit. |
 
-Try adding two scenes, scheduling them in either order, then filming one. Use option 14 to see the change in status counts.
+To try the main workflow, add two scenes, schedule both, and film the first one in the queue. Option 14 should then show one scene as Filmed and the other as Scheduled.
 
-## Implementation and team responsibilities
+## How we split the work
 
-The [team interface agreement](INTERFACES.md) records the module assignments below.
+We agreed on a shared scene record first so each module could work with the same data. Our [interface agreement](INTERFACES.md) lists who took each part.
 
-| Member | Assigned contribution |
+| Member | Part of the project |
 | --- | --- |
 | Omar | Shared scene model, console menu, and system integration through `FilmManager`. |
-| Alaa | Singly linked list that owns the canonical scene records. |
+| Alaa | Singly linked list that stores the scene records. |
 | Youssef | LIFO revision stack that stores scene snapshots for undo. |
 | Basmala | FIFO filming queue that stores scheduled scene IDs. |
 | Malak | Binary search tree that indexes the list's scenes by ID and supports three traversals. |
 | Mostafa | Bubble sort by duration and production statistics. |
 
-The duration sort rearranges a temporary array of scene pointers. The application calculates completion as filmed scenes divided by total scenes, with 0% for an empty tracker.
+We sort a temporary array of pointers when showing scenes by duration, so the main list stays in its original order. The progress screen shows the percentage of scenes filmed, or 0% if the list is empty.
 
 ## Module tests
 
-The test programs have separate entry points. Build each with its corresponding implementation and include `Source_Code` on the header search path. For example, from the same developer command prompt:
+Each module test builds into its own executable. From the same developer command prompt, compile the test with the matching `.cpp` file and add `Source_Code` to the include path. Here’s the linked list example.
 
 ```bat
 cl /nologo /EHsc /std:c++17 /I Source_Code test\TestLinkedList.cpp Source_Code\LinkedList.cpp /Fe:TestLinkedList.exe
