@@ -1,63 +1,84 @@
 # Film Production Scene Tracker
 ## CS212 Data Structures · Project 139
 
-**Team:** Omar, Alaa, Youssef, Basmala, Malak, and Mostafa
+### 1. Cover Page
 
-**Repository:** [Film Production Scene Tracker](https://github.com/omaramoury-23/Film-Production-Scene-Tracker)
+**University:** Misr University for Science and Technology
 
-**Source reviewed:** `main` at `eb6c9687f77fd402926983943cf6e6934f24b3cb`
+**College:** College of Information Technology
 
-### 1. What we built
+**Registered practical section:** Tuesday, 9:00–11:00 a.m.
 
-We built a console app that lets a film crew keep its scene details and filming schedule in one place. Each scene has an ID, title, location, cast, description, duration in minutes, and status. Scenes start as Pending. Adding one to the queue makes it Scheduled, and filming it changes the status to Filmed. The records are kept in memory for the current run.
+**Team ID / number:** 139
 
-### 2. How we organized the code
+| Team member | University ID |
+| --- | --- |
+| Alaa Mohamed Al-Hag Mahmoud Mohamed Mahmoud | 200082149 |
+| Basmala Abdelrahman Sobhi Soliman Gaafar | 200071313 |
+| Malak Mohamed Adly Fayyad | 200079079 |
+| Mostafa Ayman Ibrahim Ali Khairallah | 200066074 |
+| Omar Amer Azab Hassan Amer | 200049765 |
+| Youssef Osama Ahmed Ahmad Hussein | 200080946 |
 
-| Component | Responsibility | Team assignment |
-| --- | --- | --- |
-| `Scene`, `FilmManager`, and `main` | Shared record, coordination between modules, and console menu | Omar |
-| `SceneList` | Owns scene records in a singly linked list | Alaa |
-| `RevisionStack` | Copies earlier scene records and serves edits in last-in, first-out order | Youssef |
-| `FilmingQueue` | Holds scene IDs in first-in, first-out order | Basmala |
-| `SceneBST` | Holds non-owning pointers to list records and indexes them by ID | Malak |
-| `Sorting` and `Statistics` | Orders a temporary array of pointers by duration and summarizes production progress | Mostafa |
+**Project URL:** [Film Production Scene Tracker](https://github.com/omaramoury-23/Film-Production-Scene-Tracker)
 
-We used a [shared interface agreement](https://github.com/omaramoury-23/Film-Production-Scene-Tracker/blob/eb6c9687f77fd402926983943cf6e6934f24b3cb/INTERFACES.md) to agree on the scene fields and divide the modules.
+**C++ source tested:** `eb6c9687f77fd402926983943cf6e6934f24b3cb`
 
-The linked list stores the scene itself. The BST points to that same record so we can find it by ID. When a scene is edited, we put a copy of its old details on the stack. Undo restores the title, location, cast, description, and duration from that copy. If the scene was filmed after the edit, it stays Filmed.
+### 2. Problem Definition
 
-Deleting a scene removes its BST entry before freeing the list record, then clears any queue entries and revisions for that ID. To show scenes by duration, we sort a temporary array of pointers. To show them by ID, we use the BST’s inorder traversal.
+A film crew needs to know which scenes are ready to shoot, what is next in the filming queue, and how much work is complete. We built a console tracker that keeps the scene details and production status together. It covers a single session. The current version stores its records in memory and has no persistent storage.
 
-### 3. Complexity
+### 3. Project Objectives
 
-Let *n* be the number of scenes, *q* the queued IDs, *r* the saved revisions, and *h* the current height of the BST. The table counts record and node operations. Copying or printing the text fields adds its own cost.
+We wanted to give the crew a way to create, search, edit, and remove scenes, schedule them in order, undo edits, and see filming progress. We also wanted those actions to work together, so an edited or deleted scene is handled consistently by every structure.
 
-| Operation | Time | Notes |
-| --- | --- | --- |
-| Linked-list insert, search, delete, or full display | O(n) | Insert checks for duplicates and walks to the tail. Size is O(1). |
-| BST search, insert, or remove | O(h) | O(log n) for a tree of logarithmic height and O(n) when skewed. |
-| BST traversals or display by ID | O(n) | Recursive traversal uses O(h) stack space. |
-| Revision push, pop, or peek | O(1) | History display and removal by ID are O(r). |
-| Queue enqueue | O(q) | Enqueue checks for duplicates. |
-| Queue front or dequeue | O(1) | Membership, display, and removal by ID are O(q). |
-| Add / delete through the manager | O(n + h) / O(n + h + q + r) | Includes coordination across structures. |
-| Schedule / film next | O(h + q) / O(h) | Scheduling checks membership. Filming dequeues and looks up the ID. |
-| Duration sort | O(n²) | Bubble sort uses fixed passes and a temporary O(n) pointer array. |
-| Statistics | O(n) | The manager builds an O(n) pointer array. Completion is filmed ÷ total × 100, or 0% when empty. |
+### 4. Data Structures Used
 
-### 4. How we tested it
+Each scene stores an ID, title, location, cast, description, duration in minutes, and production status.
 
-For the submission, we checked two builds on Windows x64. The MSVC command-line build used C++17 and Visual Studio Debug x64 used C++20. Both gave the same output when fed the same test input.
+| Structure | How and why we use it |
+| --- | --- |
+| Linked list | Owns the scene records. We can add and remove nodes while pointers to the other scene records stay valid. |
+| BST | Holds pointers to the records, indexed by ID. It supports direct ID lookup and gives ascending ID order through inorder traversal. |
+| Stack | Holds copies of scene details before edits. The newest edit is the first one to undo, so LIFO fits the revision workflow. |
+| Queue | Stores scheduled scene IDs. FIFO processes scenes in the same order in which they were scheduled. |
 
-All five module test programs passed their reported checks: 38 for the linked list, 18 for the stack, 42 for the queue, 17 for the BST, and 7 for statistics. That’s 122 passing checks in total. The console test also went through all 14 menu operations and exited normally. One useful case was editing scene 20, filming it, and then undoing the edit. Its original details came back and its status stayed Filmed. We also checked the order of the queue, the sort and traversal results, and what happens to the queue and revision history after a scene is deleted.
+### 5. System Features
 
-The duration sort was tested through option 11 in the console. [Testing Evidence](Testing-Evidence.md) has the test input, expected results, and full logs.
+Options 1–5 add, edit, delete, search for, and list scenes. Options 6–8 schedule scenes, show the queue, and film the next scene. Options 9–10 show revision history and undo the latest edit. Options 11–13 show duration order, ID order, and BST traversals. Option 14 shows counts and completion. Option 0 exits.
 
-### 5. Console screenshots
+A new scene starts Pending. Scheduling makes it Scheduled and filming makes it Filmed. A typical run is to add two scenes, schedule them, film the first, and check the remaining queue and completion percentage. Another workflow is to edit a scene, film it, then undo the edit. The earlier scene details come back while the Filmed status stays in place.
 
-We used the Visual Studio Debug x64 build for these Windows console screenshots. Each image shows the part of the run relevant to the test. The full console log includes all the menus and prompts.
+### 6. Implementation Explanation
 
-#### Figure 1. Input validation
+`FilmManager` keeps the structures in sync. Adding stores the scene in the list and indexes it in the BST. Editing saves a copy on the stack. Deleting removes the BST pointer before freeing the list record, then clears queue entries and revisions that use the same ID.
+
+#### Code excerpt A. Queue and BST work together
+
+![FilmManager film-next code excerpt](evidence/code/film-next.png)
+
+After dequeuing the next ID, the manager looks it up through the BST and marks the existing scene record Filmed.
+
+#### Code excerpt B. Bubble sort by duration
+
+![Bubble-sort code excerpt](evidence/code/bubble-sort.png)
+
+We chose bubble sort because the adjacent comparisons make the duration ordering easy to explain in the demo. It swaps pointers in a temporary array, so the stored list stays in its original order. The console showed durations of 4, 8, and 12 minutes in that order.
+
+### 7. Testing
+
+The C++17 MSVC command-line build and C++20 Visual Studio Debug x64 build gave the same output with the scripted input. All five module test programs passed their reported checks: 38 for the list, 18 for the stack, 42 for the queue, 17 for the BST, and 7 for statistics. The console run covered all 14 menu options and exited normally. [Testing Evidence](Testing-Evidence.md) includes the test input, transcripts, and detailed results.
+
+| Case and input | Expected result | Actual result | Outcome |
+| --- | --- | --- | --- |
+| Empty state. List scenes, film next, and undo at startup. | Empty-state messages and safe return to the menu. | All three displayed empty-state messages and the program continued. | Pass |
+| Invalid data. Enter `bad` and `99`, retry ID 20, then add with zero duration. | Reject invalid menu entries, duplicate ID, and zero duration. | Each invalid input was rejected. | Pass |
+| Single item. In the module tests, delete the only linked-list record and remove the only queue node. | Both structures become empty and support another insertion. | The list size reached zero. Both structures were successfully reused. | Pass |
+| Integration. Edit scene 20, schedule 20 then 10, film the next scene, and undo the edit. | Scene 20 films first. Undo restores the original details and preserves Filmed status. | Scene 20 was filmed first. Its original title and 12-minute duration returned with status Filmed. | Pass |
+| Sorting and lookup. Show durations, ID order, and tree traversals. | Durations 4, 8, 12 and inorder IDs 10, 20, 30. | Both matched. Preorder was 20, 10, 30 and postorder 10, 30, 20. | Pass |
+| Deletion and statistics. Delete queued scene 10 after editing it. | Clear its queue entry and revision. Completion rises from 33.33% to 50.00%. | Queue and revisions were empty. Search missed ID 10 and completion was 50.00%. | Pass |
+
+#### Figure 1.Input validation
 
 ![Input validation console output](evidence/screenshots/input-validation.jpg)
 
@@ -87,6 +108,38 @@ The duration list comes out as 4, 8, and 12 minutes. The next three lists show i
 
 Deleting scene 10 clears its queue entry and revision. Completion changes from 33.33% to 50.00%. (CLI-07–08)
 
-### 6. Before submission
+### 8. Complexity Analysis
 
-We still need to check the instructor’s instructions for the file names, report format, screenshots, presentation, and C++ standard. Our Visual Studio project uses C++20 and v145. Each team member also needs to fill in their full name and university ID in their own submission file. The deadline we’re working toward is Sunday, December 13, 2026, at 5:00 PM Cairo time.
+Let *n* be the number of scenes, *q* the queued IDs, *r* the saved revisions, and *h* the current height of the BST. The table counts record and node operations. Copying or printing the text fields adds its own cost.
+
+| Operation | Time | Notes |
+| --- | --- | --- |
+| Linked-list insert, search, delete, or full display | O(n) | Insert checks for duplicates and walks to the tail. Size is O(1). |
+| BST search, insert, or remove | O(h) | O(log n) for a tree of logarithmic height and O(n) when skewed. |
+| BST traversals or display by ID | O(n) | Recursive traversal uses O(h) stack space. |
+| Revision push, pop, or peek | O(1) | History display and removal by ID are O(r). |
+| Queue enqueue | O(q) | Enqueue checks for duplicates. |
+| Queue front or dequeue | O(1) | Membership, display, and removal by ID are O(q). |
+| Add / delete through the manager | O(n + h) / O(n + h + q + r) | Includes coordination across structures. |
+| Schedule / film next | O(h + q) / O(h) | Scheduling checks membership. Filming dequeues and looks up the ID. |
+| Duration sort | O(n²) | Bubble sort uses fixed passes and a temporary O(n) pointer array. |
+| Statistics | O(n) | The manager builds an O(n) pointer array. Completion is filmed ÷ total × 100, or 0% when empty. |
+
+### 9. Team Contributions
+
+| Team member and university ID | Practical section | Contribution |
+| --- | --- | --- |
+| Alaa Mohamed Al-Hag Mahmoud Mohamed Mahmoud (200082149) | Tuesday, 9:00–11:00 a.m. | Linked list that stores and manages the original scene records. |
+| Basmala Abdelrahman Sobhi Soliman Gaafar (200071313) | Tuesday, 9:00–11:00 a.m. | Filming queue, including FIFO processing and removal by scene ID. |
+| Malak Mohamed Adly Fayyad (200079079) | Tuesday, 9:00–11:00 a.m. | BST lookup, insertion, removal, and traversals. |
+| Mostafa Ayman Ibrahim Ali Khairallah (200066074) | Tuesday, 9:00–11:00 a.m. | Bubble sort by duration and production statistics. |
+| Omar Amer Azab Hassan Amer (200049765) | Tuesday, 9:00–11:00 a.m. | Shared scene record, menu, and FilmManager integration. |
+| Youssef Osama Ahmed Ahmad Hussein (200080946) | Tuesday, 9:00–11:00 a.m. | Revision stack, history display, and snapshots used by undo. |
+
+The module assignments are recorded in our [shared interface agreement](https://github.com/omaramoury-23/Film-Production-Scene-Tracker/blob/main/INTERFACES.md).
+
+### 10. Conclusion
+
+The tracker supports the workflow we set out to build, from adding scenes through scheduling, filming, undoing edits, and checking progress. The tests showed that the list, BST, queue, and stack work together on the recorded cases. The current version loses its records when the program exits, and the unbalanced BST can slow down when IDs arrive in order. Saving records to a file and using a balanced index would be possible improvements.
+
+We used AI assistance to organize and edit the submission documents and assemble the evidence. The report describes the team's existing C++ implementation and recorded test runs.
