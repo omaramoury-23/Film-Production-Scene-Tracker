@@ -219,9 +219,46 @@ void FilmManager::displayAllScenes() {
     scenes.displayAllScenes();
 }
 
+
 void FilmManager::scheduleScene() {
-    cout << "\n[Schedule Scene]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Schedule Scene =====\n";
+
+    int id;
+    cout << "Enter Scene ID: ";
+
+    if (!(cin >> id)) {
+        cout << "Invalid Scene ID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    Scene* scene = sceneIndex.search(id);
+
+    if (scene == nullptr) {
+        cout << "Scene not found.\n";
+        return;
+    }
+
+    if (scene->status == SceneStatus::Filmed) {
+        cout << "Scene has already been filmed.\n";
+        return;
+    }
+
+    if (scene->status == SceneStatus::Scheduled ||
+        filmingQueue.contains(id)) {
+        cout << "Scene is already scheduled.\n";
+        return;
+    }
+
+    if (!filmingQueue.enqueue(id)) {
+        cout << "Failed to schedule scene.\n";
+        return;
+    }
+
+    scene->status = SceneStatus::Scheduled;
+
+    cout << "\nScene scheduled successfully!\n";
 }
 
 void FilmManager::viewFilmingQueue() {
