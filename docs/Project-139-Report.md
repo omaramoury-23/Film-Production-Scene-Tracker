@@ -51,23 +51,21 @@ A new scene starts Pending. Scheduling makes it Scheduled and filming makes it F
 
 ### 6. Implementation Explanation
 
+The captioned code excerpts and console screenshots are embedded in the [PDF report](Project-139-Report.pdf).
+
 `FilmManager` keeps the structures in sync. Adding stores the scene in the list and indexes it in the BST. Editing saves a copy on the stack. Deleting removes the BST pointer before freeing the list record, then clears queue entries and revisions that use the same ID.
 
 #### Code excerpt A. Queue and BST work together
-
-![FilmManager film-next code excerpt](evidence/code/film-next.png)
 
 After dequeuing the next ID, the manager looks it up through the BST and marks the existing scene record Filmed.
 
 #### Code excerpt B. Bubble sort by duration
 
-![Bubble-sort code excerpt](evidence/code/bubble-sort.png)
-
 We chose bubble sort because the adjacent comparisons make the duration ordering easy to explain in the demo. It swaps pointers in a temporary array, so the stored list stays in its original order. The console showed durations of 4, 8, and 12 minutes in that order.
 
 ### 7. Testing
 
-The C++17 MSVC command-line build and C++20 Visual Studio Debug x64 build gave the same output with the scripted input. All five module test programs passed their reported checks: 38 for the list, 18 for the stack, 42 for the queue, 17 for the BST, and 7 for statistics. The console run covered all 14 menu options and exited normally. [Testing Evidence](Testing-Evidence.md) includes the test input, transcripts, and detailed results.
+The C++17 MSVC command-line build and C++20 Visual Studio Debug x64 build gave the same output with the scripted input. All five module test programs passed their reported checks: 38 for the list, 18 for the stack, 42 for the queue, 17 for the BST, and 7 for statistics. The console run covered all 14 menu options and exited normally. The table below records the inputs, expected results, and observed outcomes.
 
 | Case and input | Expected result | Actual result | Outcome |
 | --- | --- | --- | --- |
@@ -80,31 +78,21 @@ The C++17 MSVC command-line build and C++20 Visual Studio Debug x64 build gave t
 
 #### Figure 1.Input validation
 
-![Input validation console output](evidence/screenshots/input-validation.jpg)
-
 The program rejects invalid menu choices, a repeated scene ID, and a duration of zero. (CLI-01–02)
 
 #### Figure 2. Queue and filming
-
-![Queue and filming console output](evidence/screenshots/queue-and-filming.jpg)
 
 We scheduled scene 20 before scene 10. The queue kept that order and filmed scene 20 first. (CLI-04)
 
 #### Figure 3. Edit and undo
 
-![Edit and undo console output](evidence/screenshots/edit-and-undo.jpg)
-
 Undo restores the original title and 12-minute duration while preserving the Filmed status. (CLI-03, CLI-05)
 
 #### Figure 4. Sorting and traversals
 
-![Sorting and traversals console output](evidence/screenshots/sorting-and-traversals.jpg)
-
 The duration list comes out as 4, 8, and 12 minutes. The next three lists show inorder, preorder, and postorder traversal. (CLI-06)
 
 #### Figure 5. Deletion and statistics
-
-![Deletion and statistics console output](evidence/screenshots/deletion-and-statistics.jpg)
 
 Deleting scene 10 clears its queue entry and revision. Completion changes from 33.33% to 50.00%. (CLI-07–08)
 
