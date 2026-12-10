@@ -129,10 +129,46 @@ void FilmManager::editScene() {
 }
 
 
+
 void FilmManager::deleteScene() {
-    cout << "\n[Delete Scene]\n";
-    cout << "Under development.\n";
+    cout << "\n===== Delete Scene =====\n";
+
+    int id;
+    cout << "Enter Scene ID: ";
+
+    if (!(cin >> id)) {
+        cout << "Invalid Scene ID.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return;
+    }
+
+    if (id <= 0) {
+        cout << "Scene ID must be positive.\n";
+        return;
+    }
+
+    if (sceneIndex.search(id) == nullptr) {
+        cout << "Scene not found.\n";
+        return;
+    }
+
+    
+    if (!sceneIndex.remove(id)) {
+        cout << "Failed to remove scene from BST.\n";
+        return;
+    }
+
+   
+    scenes.deleteScene(id);
+
+    
+    filmingQueue.removeById(id);
+    revisionHistory.removeById(id);
+
+    cout << "\nScene deleted successfully!\n";
 }
+
 
 
 void FilmManager::searchScene() {
