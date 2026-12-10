@@ -32,6 +32,18 @@ Some test programs also print displays for visual inspection outside their repor
 | CLI-07 | Show statistics before deletion | Total 3, pending 1, scheduled 1, filmed 1, 33.33% | Matched |
 | CLI-08 | Edit queued scene 10, delete it, inspect queue and revisions, search 10, then show statistics and exit | Queue and revisions empty, search misses 10. Total 2, pending 1, scheduled 0, filmed 1, 50.00%. Exit code 0 | Matched |
 
+### Screenshots from the application run
+
+The screenshots capture selected live output in a read-only viewer. The [full console transcript](evidence/smoke-output.txt) includes the repeated menus and prompts.
+
+| Test cases | Screenshot |
+| --- | --- |
+| CLI-01–02 | [Input validation](evidence/screenshots/input-validation.jpg) |
+| CLI-04 | [Queue and filming](evidence/screenshots/queue-and-filming.jpg) |
+| CLI-03, CLI-05 | [Edit and undo](evidence/screenshots/edit-and-undo.jpg) |
+| CLI-06 | [Sorting and traversals](evidence/screenshots/sorting-and-traversals.jpg) |
+| CLI-07–08 | [Deletion and statistics](evidence/screenshots/deletion-and-statistics.jpg) |
+
 ### Template for additional evidence
 
 Copy the rows for each additional scenario or screenshot. Record screenshots using their actual filenames and include an output excerpt when a result needs explanation.
@@ -43,5 +55,3 @@ Copy the rows for each additional scenario or screenshot. Record screenshots usi
 | Case ID | Setup and exact inputs | Expected result | Actual result | Status (Pass / Fail / Not run) | Screenshot or log |
 | --- | --- | --- | --- | --- | --- |
 | [Fill in] | [Fill in] | [Fill in] | [Fill in] | Not run | [Attach if captured] |
-
-Screenshots remain pending. The linked console logs are the evidence captured for this run.

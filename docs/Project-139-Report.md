@@ -49,6 +49,40 @@ The application compiled under Windows x64 with MSVC in C++17 mode. The checked-
 
 See [Testing Evidence](Testing-Evidence.md) for test cases, observed results, and reproducible input. The integrated run covers duration sorting. The repository has no standalone sorting test.
 
-### 5. Submission review
+### 5. Console screenshots
+
+The screenshots show selected output from a fresh run of the unchanged C++20 Visual Studio executable with the supplied test input. A read-only viewer displayed the application output with repeated menus and prompts omitted. The testing evidence includes the complete console transcript.
+
+#### Figure 1. Input validation
+
+![Input validation console output](evidence/screenshots/input-validation.jpg)
+
+Invalid menu choices, a duplicate scene ID, and zero duration are rejected. (CLI-01–02)
+
+#### Figure 2. Queue and filming
+
+![Queue and filming console output](evidence/screenshots/queue-and-filming.jpg)
+
+The queue lists 20 before 10, and the next filming action selects 20. (CLI-04)
+
+#### Figure 3. Edit and undo
+
+![Edit and undo console output](evidence/screenshots/edit-and-undo.jpg)
+
+Undo restores the original title and 12-minute duration while preserving the Filmed status. (CLI-03, CLI-05)
+
+#### Figure 4. Sorting and traversals
+
+![Sorting and traversals console output](evidence/screenshots/sorting-and-traversals.jpg)
+
+Duration sorts to 4, 8, and 12 minutes, followed by the three BST traversal orders. (CLI-06)
+
+#### Figure 5. Deletion and statistics
+
+![Deletion and statistics console output](evidence/screenshots/deletion-and-statistics.jpg)
+
+Deleting scene 10 clears its queue entry and revision. Completion changes from 33.33% to 50.00%. (CLI-07–08)
+
+### 6. Submission review
 
 The original instructor brief and portal instructions were unavailable during preparation. The repository's interface agreement documents the team's development rules. Confirm the required report format, file naming, screenshots, any presentation requirement, and the language standard against the official instructions. The checked-in Visual Studio project specifies C++20 and v145. Complete the full names and university IDs in each student's local draft before any upload. The deadline supplied for this preparation is Sunday, December 13, 2026, at 5:00 PM Cairo time.
