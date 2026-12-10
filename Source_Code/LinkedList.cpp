@@ -160,6 +160,17 @@ bool SceneList::isEmpty() const
     return (head == NULL);
 }
 
+void SceneList::collectPointers(Scene* output[]) const {
+    Node* current = head;
+    std::size_t i = 0;
+
+    while (current != nullptr) {
+        output[i] = &current->data;
+        ++i;
+        current = current->next;
+    }
+}
+
 std::size_t SceneList::size() const
 {
     return count;

@@ -33,6 +33,7 @@ public:
 
     bool isEmpty() const;
     std::size_t size() const;
+void collectPointers(Scene* output[]) const;
 };
 
 #endif
